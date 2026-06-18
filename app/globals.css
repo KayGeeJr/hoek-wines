@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500&display=swap');
+
+:root {
+  --paper:   #F1EBDC;
+  --wine:    #3A1C1A;
+  --vine:    #4A5A3A;
+  --brass:   #A88B4A;
+  --ink:     #1E1410;
+  --muted:   #8C7B6E;
+  --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-rev:  cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body { @apply bg-paper text-ink min-h-dvh; }
+
+  h1, h2, h3, h4 {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 400;
+  }
+
+  /* Italic small caps for varietals / vintages */
+  .varietal, .vintage {
+    font-family: 'Lora', Georgia, serif;
+    font-style: italic;
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+  }
+
+  ::selection { background: #A88B4A33; }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--paper); }
+  ::-webkit-scrollbar-thumb { background: var(--wine); opacity: 0.3; }
+}
+
+@layer components {
+  /* Film grain overlay */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.028;
+    pointer-events: none;
+    z-index: 9999;
+    animation: grain 8s steps(10) infinite;
+  }
+
+  /* Primary CTA */
+  .btn-wine {
+    @apply inline-flex items-center gap-2.5 px-8 py-3.5 bg-wine text-paper text-label uppercase tracking-widest transition-all duration-700;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+  }
+  .btn-wine:hover { @apply bg-wine-soft; }
+
+  /* Ghost CTA */
+  .btn-ghost-wine {
+    @apply inline-flex items-center gap-2.5 px-8 py-3.5 border border-wine text-wine text-label uppercase tracking-widest transition-all duration-700;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+  }
+  .btn-ghost-wine:hover { @apply border-brass text-brass; }
+
+  /* Brass accent button */
+  .btn-brass {
+    @apply inline-flex items-center gap-2.5 px-8 py-3.5 bg-brass text-paper text-label uppercase tracking-widest transition-all duration-500;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+  }
+  .btn-brass:hover { @apply bg-brass-light; }
+
+  /* Section label — micro uppercase */
+  .estate-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+
+  /* Rule divider */
+  .rule { @apply w-full h-px bg-ink/10; }
+  .rule-brass { @apply w-12 h-px bg-brass; }
+
+  /* Drop cap */
+  .drop-cap::first-letter {
+    float: left;
+    font-family: 'Lora', serif;
+    font-size: 4.5em;
+    line-height: 0.8;
+    margin-right: 0.08em;
+    margin-top: 0.06em;
+    color: var(--wine);
+  }
+
+  /* Age gate overlay */
+  .age-gate {
+    @apply fixed inset-0 z-[200] bg-wine flex items-center justify-center;
+  }
+
+  /* Wine range badge */
+  .range-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    @apply px-2.5 py-1 border border-current;
+  }
+
+  /* Estate widget */
+  .estate-widget {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    @apply text-muted;
+  }
+
+  /* Pull quote */
+  .pull-quote {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    @apply text-display-md text-wine border-l-2 border-brass pl-8 my-12;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .font-serif { font-family: 'Lora', Georgia, serif; }
+  .font-sans  { font-family: 'Inter', system-ui, sans-serif; }
+  .text-balance { text-wrap: balance; }
+  .text-pretty  { text-wrap: pretty; }
+
+  /* Paper texture bg */
+  .bg-paper-texture {
+    background-color: var(--paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+}
